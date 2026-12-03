@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
+import '../screens/notification_screen.dart';
 import '../widgets/custom_text.dart';
+import '../screens/friends_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,6 +16,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
+  final List<String> _titles = ['ZuckFree', 'Notifications', 'Friends'];
 
   @override
   Widget build(BuildContext context) {
@@ -22,15 +25,17 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: 'facebook',
+          text: _titles[_selectedIndex],
           fontSize: ScreenUtil().setSp(25),
           color: FB_PRIMARY,
           fontFamily: 'Klavika',
         ),
+        backgroundColor: FB_APPBAR,
+        surfaceTintColor: Colors.transparent,
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen()],
+        children: const <Widget>[NewsFeedScreen(), NotificationScreen(), FriendsScreen()],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -40,6 +45,8 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: BottomNavigationBar(
         showSelectedLabels: false, //selected item
         showUnselectedLabels: false, //unselected item
+        backgroundColor: FB_APPBAR,
+        unselectedItemColor: FB_SECONDARY,
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(
@@ -49,6 +56,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.people),
+            label: 'Friends',
           ),
         ],
         selectedItemColor: FB_PRIMARY,

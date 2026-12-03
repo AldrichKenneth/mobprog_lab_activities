@@ -2,8 +2,12 @@
 
 import 'package:flutter/material.dart';
 
-const Color FB_PRIMARY = Color(0xFF0167f8);
-const Color FB_SECONDARY = Color(0xFF003bb3);
-const Color FB_DARK_PRIMARY = Color(0xFF021452);
-const Color FB_LIGHT_PRIMARY = Color(0xFF74b7fb);
-const Color FB_TEXT_COLOR_WHITE = Color(0xFFe0f0fd);
+const Color FB_PRIMARY = Color(0xFFC48CB3);          // accent (pink)
+const Color FB_SECONDARY = Color(0xFF83A6CE);        // secondary text & icons (light blue)
+const Color FB_DARK_PRIMARY = Color(0xFF83A6CE);     // post action buttons
+const Color FB_LIGHT_PRIMARY = Color(0xFF83A6CE);    // avatar background
+const Color FB_TEXT_COLOR_WHITE = Color(0xFFE5C9D7); // primary text (light pink)
+
+const Color FB_BACKGROUND = Color(0xFF0B1B32);       // screen background
+const Color FB_APPBAR = Color(0xFF0D1E4C);           // app bar & bottom nav
+const Color FB_SURFACE = Color(0xFF26415E);          // cards

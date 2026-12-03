@@ -40,6 +40,8 @@ class NewsFeedCard extends StatelessWidget {
   final String date;
   final int numOfLikes;
   final bool hasImage;
+  final String? imagePath;
+  
 
   const NewsFeedCard({
     super.key,
@@ -47,12 +49,14 @@ class NewsFeedCard extends StatelessWidget {
     required this.postContent,
     this.numOfLikes = 0,
     this.hasImage = false,
+    this.imagePath,
     required this.date,
   });
 
   @override
   Widget build(BuildContext context) {
     return Card(
+      color: FB_SURFACE, surfaceTintColor: Colors.transparent,
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       child: Padding(
         padding: EdgeInsets.all(ScreenUtil().setSp(10)),
@@ -84,7 +88,7 @@ class NewsFeedCard extends StatelessWidget {
                         CustomText(
                           text: userName,
                           fontSize: ScreenUtil().setSp(15),
-                          color: Colors.black,
+                          color: FB_TEXT_COLOR_WHITE,
                           fontWeight: FontWeight.bold,
                         ),
                         Row(
@@ -92,14 +96,14 @@ class NewsFeedCard extends StatelessWidget {
                             CustomText(
                               text: date,
                               fontSize: ScreenUtil().setSp(12),
-                              color: Colors.grey,
+                              color: FB_SECONDARY,
                             ),
                             SizedBox(
                               width: ScreenUtil().setWidth(3),
                             ),
                             Icon(
                               Icons.public,
-                              color: Colors.grey,
+                              color: FB_SECONDARY,
                               size: ScreenUtil().setSp(15),
                             ),
                           ],
@@ -120,7 +124,7 @@ class NewsFeedCard extends StatelessWidget {
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
-              color: Colors.black,
+              color: FB_TEXT_COLOR_WHITE,
             ),
 
             SizedBox(
@@ -129,32 +133,41 @@ class NewsFeedCard extends StatelessWidget {
 
             // Enhancement 1: Dynamic Image Placeholder
             if (hasImage)
-              AspectRatio(
-                aspectRatio: 16 / 9,
-                child: Container(
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[200],
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.image_outlined,
-                        size: ScreenUtil().setSp(45),
-                        color: Colors.grey,
+              imagePath != null
+                  ? ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset(
+                        imagePath!,
+                        width: double.infinity,
+                        fit: BoxFit.fitWidth,
                       ),
-                      SizedBox(height: ScreenUtil().setHeight(5)),
-                      CustomText(
-                        text: 'Image Placeholder',
-                        fontSize: ScreenUtil().setSp(12),
-                        color: Colors.grey,
+                    )
+                  : AspectRatio(
+                      aspectRatio: 16 / 9,
+                      child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          color: FB_BACKGROUND,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.image_outlined,
+                              size: ScreenUtil().setSp(45),
+                              color: FB_SECONDARY,
+                            ),
+                            SizedBox(height: ScreenUtil().setHeight(5)),
+                            CustomText(
+                              text: 'Image Placeholder',
+                              fontSize: ScreenUtil().setSp(12),
+                              color: FB_SECONDARY,
+                            ),
+                          ],
+                        ),
                       ),
-                    ],
-                  ),
-                ),
-              ),
+                    ),
 
             // Enhancement 3: Widget-Based Action Buttons
             Row(
@@ -210,7 +223,7 @@ class NewsFeedCard extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     height: ScreenUtil().setHeight(35),
                     decoration: BoxDecoration(
-                      color: Colors.grey[200],
+                      color: FB_BACKGROUND,
                       borderRadius: BorderRadius.circular(
                         ScreenUtil().setSp(20),
                       ),
@@ -218,7 +231,7 @@ class NewsFeedCard extends StatelessWidget {
                     child: CustomText(
                       text: 'Write a comment...',
                       fontSize: ScreenUtil().setSp(11),
-                      color: Colors.grey,
+                      color: FB_SECONDARY,
                     ),
                   ),
                 ),
@@ -233,7 +246,7 @@ class NewsFeedCard extends StatelessWidget {
               text: 'View comments',
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
-              color: Colors.black,
+              color: FB_TEXT_COLOR_WHITE,
             ),
           ],
         ),

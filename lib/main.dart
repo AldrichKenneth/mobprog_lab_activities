@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '/screens/home_screen.dart';
 import '/screens/newsfeed_screen.dart';
+import '/constants.dart';
 
 void main() => runApp(const RoblesFacebook());
 
@@ -17,7 +18,12 @@ class RoblesFacebook extends StatelessWidget {
       builder: (_, child) {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Facebook Replication',
+          theme: ThemeData(
+            brightness: Brightness.dark,
+            scaffoldBackgroundColor: FB_BACKGROUND,
+            iconTheme: const IconThemeData(color: FB_TEXT_COLOR_WHITE),
+          ),
+          title: 'ZuckFree',
           initialRoute: '/home',
           routes: {
             '/newsfeed': (context) => const NewsFeedScreen(),
