@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import 'custom_image.dart';
 import 'custom_text.dart';
 
 // Reusable widget for post action buttons
@@ -34,27 +35,34 @@ class PostActionButton extends StatelessWidget {
   }
 }
 
-class NewsFeedCard extends StatelessWidget {
+// ===== Enhancement 3: formerly NewsFeedCard, now reused as PostCard =====
+// Used by the newsfeed AND by the profile "Posts" tab (wall posts).
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
   final bool hasImage;
-  final String? imagePath;
-  
+  final String? imageUrl;        // Enhancement 1: asset path or network URL
+  final String? profileImageUrl; // Enhancement 1: asset path or network URL
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
     this.numOfLikes = 0,
     this.hasImage = false,
-    this.imagePath,
+    this.imageUrl,
+    this.profileImageUrl,
     required this.date,
   });
 
   @override
   Widget build(BuildContext context) {
+    // Show the image block if flagged OR if an image value was provided.
+    final bool showImage =
+        hasImage || (imageUrl != null && imageUrl!.trim().isNotEmpty);
+
     return Card(
       color: FB_SURFACE, surfaceTintColor: Colors.transparent,
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
@@ -69,15 +77,10 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    // Enhancement 2: Profile Avatar
-                    CircleAvatar(
+                    // Enhancement 1: Profile Avatar (asset/network + fallback)
+                    CustomAvatar(
+                      source: profileImageUrl,
                       radius: ScreenUtil().setSp(20),
-                      backgroundColor: FB_LIGHT_PRIMARY,
-                      child: Icon(
-                        Icons.person,
-                        color: Colors.white,
-                        size: ScreenUtil().setSp(25),
-                      ),
                     ),
                     SizedBox(
                       width: ScreenUtil().setWidth(10),
@@ -112,7 +115,7 @@ class NewsFeedCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                Icon(Icons.more_horiz),
+                const Icon(Icons.more_horiz),
               ],
             ),
 
@@ -131,45 +134,20 @@ class NewsFeedCard extends StatelessWidget {
               height: ScreenUtil().setHeight(10),
             ),
 
-            // Enhancement 1: Dynamic Image Placeholder
-            if (hasImage)
-              imagePath != null
-                  ? ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: Image.asset(
-                        imagePath!,
-                        width: double.infinity,
-                        fit: BoxFit.fitWidth,
-                      ),
-                    )
-                  : AspectRatio(
-                      aspectRatio: 16 / 9,
-                      child: Container(
-                        width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: FB_BACKGROUND,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Icon(
-                              Icons.image_outlined,
-                              size: ScreenUtil().setSp(45),
-                              color: FB_SECONDARY,
-                            ),
-                            SizedBox(height: ScreenUtil().setHeight(5)),
-                            CustomText(
-                              text: 'Image Placeholder',
-                              fontSize: ScreenUtil().setSp(12),
-                              color: FB_SECONDARY,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+            // Enhancement 1: Post image (asset/network). Empty value or a
+            // failed load falls back to the placeholder box.
+            if (showImage)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: CustomImage(
+                  source: imageUrl,
+                  width: double.infinity,
+                  fit: BoxFit.fitWidth,
+                  fallback: const _ImagePlaceholder(),
+                ),
+              ),
 
-            // Enhancement 3: Widget-Based Action Buttons
+            // Widget-Based Action Buttons
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -200,14 +178,9 @@ class NewsFeedCard extends StatelessWidget {
             // Comment Section
             Row(
               children: [
-                CircleAvatar(
+                CustomAvatar(
+                  source: profileImageUrl,
                   radius: ScreenUtil().setSp(15),
-                  backgroundColor: FB_LIGHT_PRIMARY,
-                  child: Icon(
-                    Icons.person,
-                    color: Colors.white,
-                    size: ScreenUtil().setSp(18),
-                  ),
                 ),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
@@ -247,6 +220,41 @@ class NewsFeedCard extends StatelessWidget {
               fontSize: ScreenUtil().setSp(12),
               fontWeight: FontWeight.bold,
               color: FB_TEXT_COLOR_WHITE,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// Enhancement 1: fallback shown when a post image is empty or fails to load
+class _ImagePlaceholder extends StatelessWidget {
+  const _ImagePlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: 16 / 9,
+      child: Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: FB_BACKGROUND,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              Icons.image_outlined,
+              size: ScreenUtil().setSp(45),
+              color: FB_SECONDARY,
+            ),
+            SizedBox(height: ScreenUtil().setHeight(5)),
+            CustomText(
+              text: 'Image Placeholder',
+              fontSize: ScreenUtil().setSp(12),
+              color: FB_SECONDARY,
             ),
           ],
         ),

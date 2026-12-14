@@ -5,6 +5,7 @@ import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
 import '../widgets/custom_text.dart';
 import '../screens/friends_screen.dart';
+import '../screens/profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,7 +17,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
-  final List<String> _titles = ['ZuckFree', 'Notifications', 'Friends'];
+  // Enhancement 1: the Profile tab's title is the user's name
+  final List<String> _titles = ['ZuckFree', 'Notifications', 'Friends', PROFILE_NAME];
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,12 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen(), NotificationScreen(), FriendsScreen()],
+        children: const <Widget>[
+          NewsFeedScreen(),
+          NotificationScreen(),
+          FriendsScreen(),
+          ProfileScreen(), // new Profile page
+        ],
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
@@ -43,6 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
       bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed, // needed for 4 items
         showSelectedLabels: false, //selected item
         showUnselectedLabels: false, //unselected item
         backgroundColor: FB_APPBAR,
@@ -60,6 +68,10 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.people),
             label: 'Friends',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: FB_PRIMARY,

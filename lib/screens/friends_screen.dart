@@ -12,7 +12,7 @@ class FriendData {
 }
 
 const List<FriendData> friendList = [
-  FriendData(name: 'Maria Santos', mutualFriends: 24),
+  FriendData(name: 'Annika Cielo', mutualFriends: 24),
   FriendData(name: 'Roben Juanatas', mutualFriends: 58),
   FriendData(name: 'Cyrus Robles', mutualFriends: 12),
   FriendData(name: 'Angela Reyes', mutualFriends: 31),

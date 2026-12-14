@@ -1,7 +1,7 @@
-import '../widgets/notification.dart' as notif;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../widgets/custom_info.dart';
 
 // ===== NOTIFICATION DATA =====
 class NotificationData {
@@ -9,20 +9,22 @@ class NotificationData {
   final String post;
   final String description;
   final String date;
+  final String? imageUrl; // Enhancement 1: asset path or network URL
 
   const NotificationData({
     required this.name,
     required this.post,
     required this.description,
     required this.date,
+    this.imageUrl,
   });
 }
 
 const List<NotificationData> notificationList = [
-  NotificationData(name: 'Maria Santos', post: 'Photo', description: 'Liked your photo', date: 'December 4'),
-  NotificationData(name: 'Roben Juanatas', post: 'Status', description: 'Commented: "Congrats!"', date: 'December 4'),
-  NotificationData(name: 'Cyrus Robles', post: 'Status', description: 'Shared your post', date: 'December 3'),
-  NotificationData(name: 'Angela Reyes', post: 'Photo', description: 'Reacted to your photo', date: 'December 3'),
+  NotificationData(name: 'Annika Cielo', post: 'Photo', description: 'Liked your photo', date: 'December 15', imageUrl: 'assets/images/post2.jpg'),
+  NotificationData(name: 'Roben Juanatas', post: 'Status', description: 'Commented: "Cute dog!"', date: 'December 15', imageUrl: 'assets/images/post1.jpg'),
+  NotificationData(name: 'Cyrus Robles', post: 'Status', description: 'Shared your post', date: 'December 14', imageUrl: 'https://i.redd.it/q4ehl4s08f7e1.jpeg'),
+  NotificationData(name: 'Angela Reyes', post: 'Photo', description: 'Reacted to your photo', date: 'December 5', imageUrl: 'assets/images/post3.jpg'),
   NotificationData(name: 'Jose Dela Cruz', post: 'Status', description: 'Tagged you in a post', date: 'December 3'),
   NotificationData(name: 'Sofia Garcia', post: 'Photo', description: 'Commented: "Ang ganda!"', date: 'December 2'),
   NotificationData(name: 'Mark Villanueva', post: 'Event', description: 'Invited you to an event', date: 'December 2'),
@@ -59,11 +61,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(color: FB_SURFACE),
         itemBuilder: (context, index) {
           final item = notificationList[index];
-          return notif.Notification(
+          return CustomInformation(
             name: item.name,
-            post: item.post,
+            post: 'Posted: ${item.post}',
             description: item.description,
             date: item.date,
+            imageUrl: item.imageUrl, // Enhancement 1: asset/network + fallback
           );
         },
       ),

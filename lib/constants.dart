@@ -11,3 +11,10 @@ const Color FB_TEXT_COLOR_WHITE = Color(0xFFE5C9D7); // primary text (light pink
 const Color FB_BACKGROUND = Color(0xFF0B1B32);       // screen background
 const Color FB_APPBAR = Color(0xFF0D1E4C);           // app bar & bottom nav
 const Color FB_SURFACE = Color(0xFF26415E);          // cards
+
+// ===== Enhancement 1 & 2: PROFILE DETAILS =====
+const String PROFILE_NAME = 'Kenneth Romano';
+const String PROFILE_AVATAR = 'assets/images/profile_pic.jpg';   // asset or http(s) URL
+const String PROFILE_COVER = 'assets/images/post1.jpg';    // asset or http(s) URL
+const String PROFILE_FOLLOWERS = '2.4K';                   // Enhancement 2
+const String PROFILE_FOLLOWING = '318';                    // Enhancement 2
